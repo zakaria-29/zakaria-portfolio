@@ -1,0 +1,158 @@
+/* General Resets */
+* { box-sizing: border-box; scroll-behavior: smooth;}
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    color: #333;
+}
+
+/* Link Resets: No underline, no blue color */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+
+/* Sticky Header */
+header {
+    background: #fff;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-flex { display: flex; justify-content: space-between; align-items: center; } /*جوا الهيدر*/
+.logo { font-size: 24px; font-weight: bold; }
+.logo span { color: #0077FF; }
+.nav-links a { margin-left: 20px; font-weight: 500; transition: 0.3s; }
+.nav-links a:hover { color: #0077FF; }
+
+/* Mobile Toggle */
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Sections */
+.section { padding: 80px 0; text-align: center; }
+.light-bg { background: #f9f9f9; }
+.section-title { margin-bottom: 40px; font-size: 30px; }
+
+/* Hero Section */
+.hero { padding: 120px 0; text-align: center; }
+.highlight { color: #0077FF; }
+.btn-main {
+    background: #0077FF;
+    color: #fff !important;
+    padding: 12px 30px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Services Section Styles */
+
+.services-grid {
+    display: grid;
+    /* Divide the space into 3 equal columns automatically */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.service-card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #f0f0f0;
+    /* Smooth transition for hover effects */
+    transition: all 0.3s ease; 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02);
+}
+
+/* Interaction: Card lifts up and shadow deepens on hover */
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 119, 255, 0.1);
+    border-color: #0077FF;
+}
+
+.service-icon {
+    font-size: 50px;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.service-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #1A1A1A;
+}
+
+.service-card p {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* CSS Grid for 4 Projects */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+    gap: 20px;
+}
+
+.project-card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.project-card img { width: 100%; border-radius: 8px; }
+
+/* Contact Form */
+.contact-form { max-width: 500px; margin: 0 auto; }
+input, textarea { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; }
+
+footer {
+    text-align: center; /* Center Name and Text */
+    background: #f1f1f1;
+    border-top: 1px solid #eee;
+    color: #777;
+    padding: 5px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .project-grid { grid-template-columns: repeat(2, 1fr); } /* 2 columns on tablets */
+}
+
+@media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .nav-links {
+        display: none; /* Hidden on mobile by default */
+        flex-direction: column;
+        position: absolute;
+        top: 65px;
+        right: 5%;
+        background: #fff;
+        width: 200px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        border-radius: 8px;
+    }
+    .services-grid {
+        grid-template-columns: 1fr; /* Single column on small screens */
+    }
+    .nav-links.active { display: flex; } /* Toggle this with JS */
+    .project-grid { grid-template-columns: 1fr; } /* 1 column on phones */
+}
